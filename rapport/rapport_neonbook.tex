@@ -1,0 +1,952 @@
+\documentclass[11pt,a4paper]{report}
+
+% ─── Encodage, Langue et Typographie Exécutive (Lato) ────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[default]{lato}
+\usepackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+
+% ─── Mise en Page & Marges Éditoriales ───────────────────────────────────────
+\usepackage[top=2.3cm, bottom=2.35cm, left=2.15cm, right=2.15cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.18}
+\setlength{\parskip}{5.5pt}
+\setlength{\parindent}{0pt}
+
+% ─── Couleurs, Cartes Arrondies et Graphiques ────────────────────────────────
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[explicit]{titlesec}
+\usepackage{tocloft}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{babel, shapes.geometric, arrows.meta, positioning, shadows, calc, fit, backgrounds}
+\usepackage[hidelinks,bookmarks=true,colorlinks=true,linkcolor=execnavy,urlcolor=neonblue,citecolor=emsigreen,plainpages=false,pdfpagelabels]{hyperref}
+
+% ─── Palette Exécutive (EMSI Forest Green + Deep Navy + Refined Cobalt) ──────
+\definecolor{emsigreen}{HTML}{006837}
+\definecolor{emsigreenmid}{HTML}{008547}
+\definecolor{emsigreenlight}{HTML}{F0F7F4}
+\definecolor{execnavy}{HTML}{0F294A}
+\definecolor{navylight}{HTML}{F3F6FA}
+\definecolor{neonblue}{HTML}{1D4ED8}
+\definecolor{neonbluelight}{HTML}{EFF6FF}
+\definecolor{neonviolet}{HTML}{6D28D9}
+\definecolor{neonamber}{HTML}{B45309}
+\definecolor{inkdark}{HTML}{0F172A}
+\definecolor{inkbody}{HTML}{273449}
+\definecolor{inkmuted}{HTML}{64748B}
+\definecolor{borderlight}{HTML}{D5DFEC}
+\definecolor{cardbg}{HTML}{F8FAFC}
+\definecolor{rowalt}{HTML}{F8FAFC}
+
+\color{inkbody}
+
+% Colonne tabularx alignée à gauche (supprime l'étirement disgracieux des mots)
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+% ─── En-têtes et Pieds de Page Exécutifs ─────────────────────────────────────
+\pagestyle{fancy}
+\setlength{\headheight}{26pt}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.45pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{borderlight}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0.35pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{borderlight}\leaders\hrule height \footrulewidth\hfill}}
+\fancyhead[L]{\footnotesize\textcolor{inkmuted}{\textbf{\textcolor{execnavy}{NEONBOOK}} \;\textbar{}\; IA Générative Textuelle}}
+\fancyhead[R]{\footnotesize\textcolor{emsigreen}{\textbf{EMSI} \;\textbullet{}\; 5IASD3 \;\textbullet{}\; 2025--2026}}
+\fancyfoot[L]{\footnotesize\textcolor{inkmuted}{Hatim Liq \& Yasser Etebbai}}
+\fancyfoot[C]{\footnotesize\textcolor{inkmuted}{Encadré par Pr. Hasnaa Chaabi}}
+\fancyfoot[R]{\footnotesize\tikz[baseline=(X.base)]\node[fill=execnavy, text=white, rounded corners=3.5pt, inner xsep=6pt, inner ysep=1.8pt, font=\bfseries\scriptsize] (X) {\thepage};}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.35pt}
+  \renewcommand{\footrule}{\hbox to\headwidth{\color{borderlight}\leaders\hrule height \footrulewidth\hfill}}
+  \fancyfoot[L]{\footnotesize\textcolor{inkmuted}{EMSI \;\textbullet{}\; 5IASD3 \;\textbullet{}\; IA Générative Textuelle}}
+  \fancyfoot[R]{\footnotesize\tikz[baseline=(X.base)]\node[fill=execnavy, text=white, rounded corners=3.5pt, inner xsep=6pt, inner ysep=1.8pt, font=\bfseries\scriptsize] (X) {\thepage};}
+}
+
+% ─── Style Éditorial & Architectural des Chapitres et Sections ───────────────
+\titleformat{\chapter}[display]
+  {\normalfont}
+  {}
+  {0pt}
+  {%
+    \begin{tikzpicture}
+      \node[
+        fill=emsigreenlight,
+        draw=emsigreen!35,
+        line width=0.7pt,
+        rounded corners=6pt,
+        inner xsep=10pt,
+        inner ysep=3.5pt,
+        text=emsigreen,
+        font=\bfseries\scriptsize
+      ] {CHAPITRE 0\thechapter};
+    \end{tikzpicture}\\[6pt]
+    {\fontsize{21}{25}\selectfont\bfseries\textcolor{execnavy}{#1}}\\[6pt]
+    \begin{tikzpicture}
+      \fill[emsigreen, rounded corners=1.2pt] (0,0) rectangle (2.6, 0.08);
+      \fill[neonblue, rounded corners=1.2pt] (2.75,0) rectangle (3.7, 0.08);
+      \fill[borderlight] (3.85,0.025) rectangle (\linewidth, 0.055);
+    \end{tikzpicture}%
+  }
+\titleformat{name=\chapter,numberless}[display]
+  {\normalfont}
+  {}
+  {0pt}
+  {%
+    {\fontsize{20}{24}\selectfont\bfseries\textcolor{execnavy}{#1}}\\[5pt]
+    \begin{tikzpicture}
+      \fill[emsigreen, rounded corners=1.2pt] (0,0) rectangle (2.4, 0.08);
+      \fill[borderlight] (2.55,0.025) rectangle (\linewidth, 0.055);
+    \end{tikzpicture}%
+  }
+\titlespacing*{\chapter}{0pt}{-22pt}{16pt}
+
+\titleformat{\section}
+  {\large\bfseries\color{execnavy}}
+  {\tikz[baseline=(X.base)]\node[fill=navylight, draw=execnavy!25, text=execnavy, rounded corners=4pt, inner xsep=6pt, inner ysep=1.8pt, font=\bfseries\footnotesize] (X) {\thesection};}
+  {8pt}
+  {#1}
+  [\vspace{-2pt}\textcolor{borderlight}{\rule{\linewidth}{0.4pt}}]
+\titleformat{name=\section,numberless}
+  {\large\bfseries\color{execnavy}}
+  {}
+  {0pt}
+  {#1}
+\titlespacing*{\section}{0pt}{14pt}{7pt}
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{inkdark}}
+  {\textcolor{emsigreen}{\textbf{\thesubsection}}}
+  {6pt}
+  {#1}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+
+% ─── Style de la Table des Matières ──────────────────────────────────────────
+\renewcommand{\cftchapfont}{\bfseries\color{execnavy}}
+\renewcommand{\cftchappagefont}{\bfseries\color{execnavy}}
+\renewcommand{\cftsecfont}{\color{inkbody}}
+\renewcommand{\cftsubsecfont}{\small\color{inkmuted}}
+\setlength{\cftbeforechapskip}{6pt}
+\setlength{\cftbeforesecskip}{2pt}
+
+% ─── Composants Arrondis Réutilisables ───────────────────────────────────────
+\newtcolorbox{infobox}[2][execnavy]{
+  enhanced,
+  colback=#1!4,
+  colframe=#1!22,
+  boxrule=0.7pt,
+  arc=7pt,
+  left=12pt, right=12pt, top=8pt, bottom=8pt,
+  borderline west={3pt}{0pt}{#1},
+  title={\small\bfseries\textcolor{#1}{#2}},
+  coltitle=#1,
+  attach title to upper={\par\vspace{3pt}},
+  fontupper=\small
+}
+
+\newtcolorbox{formulabox}[1]{
+  enhanced,
+  colback=cardbg,
+  colframe=borderlight,
+  boxrule=0.75pt,
+  arc=7pt,
+  left=13pt, right=13pt, top=8pt, bottom=8pt,
+  borderline north={2pt}{0pt}{execnavy!75},
+  title={\footnotesize\bfseries\textcolor{execnavy}{#1}},
+  coltitle=execnavy,
+  attach title to upper={\par\vspace{2pt}}
+}
+
+\newcommand{\screenshotcard}[3]{%
+  \begin{figure}[H]
+    \centering
+    \begin{tcolorbox}[
+      enhanced,
+      colback=white,
+      colframe=borderlight,
+      boxrule=0.8pt,
+      arc=8pt,
+      left=3.5pt, right=3.5pt, top=3.5pt, bottom=3.5pt,
+      width=#3\textwidth,
+      drop fuzzy shadow=black!10
+    ]
+      \centering
+      \includegraphics[width=\linewidth]{images/#1}
+    \end{tcolorbox}
+    \vspace{-5pt}
+    \caption{\small\textcolor{inkmuted}{#2}}
+  \end{figure}
+}
+
+\captionsetup{labelfont={bf,color=execnavy}, textfont={color=inkmuted}, justification=centering}
+\setlist[itemize]{leftmargin=1.4em, itemsep=2.5pt, topsep=3pt, label=\textcolor{emsigreen}{\scriptsize$\blacksquare$}}
+\setlist[enumerate]{leftmargin=1.6em, itemsep=2.5pt, topsep=3pt}
+
+% ─── Style de Tableaux Exécutifs Arrondis ────────────────────────────────────
+\newtcolorbox{roundedtable}[1]{
+  enhanced,
+  colback=white,
+  colframe=borderlight,
+  boxrule=0.8pt,
+  arc=8pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  title={\small\bfseries\textcolor{white}{#1}},
+  colbacktitle=execnavy,
+  coltitle=white,
+  fonttitle=\bfseries,
+  toptitle=4.5pt, bottomtitle=4.5pt, lefttitle=10pt
+}
+
+\newcommand{\addtableentry}[1]{\refstepcounter{table}\addcontentsline{lot}{table}{\protect\numberline{\thetable}#1}}
+
+\begin{document}
+
+% ============================================================================
+% PAGE DE GARDE PRESTIGE — ARCHITECTURE ÉDITORIALE EMSI (UNIQUE PAGE 1)
+% ============================================================================
+\begin{titlepage}
+  \newgeometry{top=1.5cm, bottom=1.4cm, left=2.6cm, right=1.85cm}
+
+  % Arrière-plan architectural sobre et raffiné
+  \begin{tikzpicture}[remember picture, overlay]
+    % Ruban vertical gauche (dégradé EMSI Forest Green -> Executive Navy)
+    \shade[top color=emsigreen, bottom color=execnavy]
+      (current page.north west) rectangle ([xshift=1.25cm]current page.south west);
+    % Filet doré/émeraude de précision le long du ruban
+    \fill[emsigreen!35]
+      ([xshift=1.42cm]current page.north west) rectangle ([xshift=1.48cm]current page.south west);
+    % Motifs géométriques ultra-discrets en haut à droite
+    \draw[emsigreen!10, line width=0.9pt] ([xshift=-0.2cm, yshift=-0.2cm]current page.north east) circle (3.2cm);
+    \draw[execnavy!7, line width=0.7pt] ([xshift=-0.2cm, yshift=-0.2cm]current page.north east) circle (4.8cm);
+    \draw[emsigreen!6, line width=0.6pt] ([xshift=-0.2cm, yshift=-0.2cm]current page.north east) circle (6.4cm);
+    % Fine barre supérieure discrète
+    \fill[emsigreen] ([xshift=1.25cm]current page.north west) rectangle ([yshift=-0.12cm]current page.north east);
+    % Fine barre inférieure discrète
+    \fill[execnavy] ([xshift=1.25cm]current page.south west) rectangle ([yshift=0.14cm]current page.south east);
+  \end{tikzpicture}
+
+  % ── 1. En-tête institutionnel EMSI ────────────────────────────────────────
+  \noindent
+  \begin{minipage}[c]{0.40\linewidth}
+    \includegraphics[width=\linewidth]{images/logo-emsi-vert.png}
+  \end{minipage}%
+  \hspace{0.025\linewidth}%
+  \textcolor{borderlight}{\rule[-0.95cm]{0.8pt}{2.1cm}}%
+  \hspace{0.025\linewidth}%
+  \begin{minipage}[c]{0.53\linewidth}
+    \raggedright
+    {\footnotesize\bfseries\textcolor{inkmuted}{ROYAUME DU MAROC}}\\[3pt]
+    {\small\bfseries\textcolor{execnavy}{ÉCOLE MAROCAINE DES SCIENCES DE L'INGÉNIEUR}}\\[2.5pt]
+    {\scriptsize\textcolor{inkmuted}{Membre du réseau Honoris United Universities}}\\[4.5pt]
+    {\footnotesize\bfseries\textcolor{emsigreen}{Filière : Ingénierie en Intelligence Artificielle}}\\
+    {\footnotesize\bfseries\textcolor{emsigreen}{\& Science des Données (5\textsuperscript{ème} année IASD)}}
+  \end{minipage}
+
+  \vspace{0.45cm}
+  \noindent\textcolor{borderlight}{\rule{\linewidth}{0.7pt}}
+
+  \vspace{1.25cm}
+
+  % ── 2. Classification académique du document ──────────────────────────────
+  \noindent
+  \begin{tikzpicture}
+    \node[
+      fill=emsigreenlight,
+      draw=emsigreen!40,
+      line width=0.8pt,
+      rounded corners=11pt,
+      inner xsep=13pt,
+      inner ysep=5pt,
+      text=emsigreen,
+      font=\bfseries\footnotesize
+    ] {RAPPORT DE PROJET \;\;\textbullet{}\;\; MODULE : IA GÉNÉRATIVE TEXTUELLE};
+  \end{tikzpicture}
+
+  \vspace{0.75cm}
+
+  % ── 3. Bloc Titre Principal Éditorial ─────────────────────────────────────
+  {\fontsize{40}{44}\selectfont\bfseries\textcolor{inkdark}{NeonBook}}\\[10pt]
+  \begin{tikzpicture}
+    \fill[emsigreen, rounded corners=1.5pt] (0,0) rectangle (3.6, 0.11);
+    \fill[neonblue, rounded corners=1.5pt] (3.8,0) rectangle (5.2, 0.11);
+  \end{tikzpicture}\\[14pt]
+  {\fontsize{16}{21}\selectfont\bfseries\textcolor{execnavy}{Conception et Réalisation d'un Assistant Pédagogique Intelligent\\par RAG Hybride et API Anthropic Claude}}\\[14pt]
+  {\normalsize\textcolor{inkmuted}{\setstretch{1.32}Rétro-ingénierie architecturale de \textit{Google NotebookLM} via \textbf{REA} (\textit{Chrome DevTools Protocol}) et développement d'une plateforme d'étude complète : interrogation sourcée avec citations inline, recherche web temps réel et Studio pédagogique à six générateurs interactifs.}}
+
+  \vspace{1.25cm}
+
+  % ── 4. Bandeau Exécutif des 4 Piliers Techniques ──────────────────────────
+  \noindent
+  \begin{minipage}[t]{0.235\linewidth}
+    \begin{tcolorbox}[enhanced, colback=cardbg, colframe=borderlight, boxrule=0.7pt, arc=7pt, borderline north={2.5pt}{0pt}{emsigreen}, left=8pt, right=8pt, top=8pt, bottom=8pt, equal height group=coverkpi]
+      {\scriptsize\bfseries\textcolor{emsigreen}{\vphantom{É}MOTEUR RAG}}\\[3pt]
+      {\small\bfseries\textcolor{inkdark}{\vphantom{É}RAG Hybride Local}}\\[2pt]
+      {\scriptsize\textcolor{inkmuted}{BM25 + TF-IDF\\Trigrammes \& MMR}}
+    \end{tcolorbox}
+  \end{minipage}\hfill%
+  \begin{minipage}[t]{0.235\linewidth}
+    \begin{tcolorbox}[enhanced, colback=cardbg, colframe=borderlight, boxrule=0.7pt, arc=7pt, borderline north={2.5pt}{0pt}{execnavy}, left=8pt, right=8pt, top=8pt, bottom=8pt, equal height group=coverkpi]
+      {\scriptsize\bfseries\textcolor{execnavy}{\vphantom{É}IA GÉNÉRATIVE}}\\[3pt]
+      {\small\bfseries\textcolor{inkdark}{\vphantom{É}API Claude 5.5}}\\[2pt]
+      {\scriptsize\textcolor{inkmuted}{Ancrage strict \&\\Web Search natif}}
+    \end{tcolorbox}
+  \end{minipage}\hfill%
+  \begin{minipage}[t]{0.235\linewidth}
+    \begin{tcolorbox}[enhanced, colback=cardbg, colframe=borderlight, boxrule=0.7pt, arc=7pt, borderline north={2.5pt}{0pt}{neonblue}, left=8pt, right=8pt, top=8pt, bottom=8pt, equal height group=coverkpi]
+      {\scriptsize\bfseries\textcolor{neonblue}{\vphantom{É}STUDIO ACTIF}}\\[3pt]
+      {\small\bfseries\textcolor{inkdark}{\vphantom{É}6 Générateurs}}\\[2pt]
+      {\scriptsize\textcolor{inkmuted}{Quiz, Flashcards,\\Mind Map \& .PPTX}}
+    \end{tcolorbox}
+  \end{minipage}\hfill%
+  \begin{minipage}[t]{0.235\linewidth}
+    \begin{tcolorbox}[enhanced, colback=cardbg, colframe=borderlight, boxrule=0.7pt, arc=7pt, borderline north={2.5pt}{0pt}{inkmuted}, left=8pt, right=8pt, top=8pt, bottom=8pt, equal height group=coverkpi]
+      {\scriptsize\bfseries\textcolor{inkmuted}{\vphantom{É}ARCHITECTURE}}\\[3pt]
+      {\small\bfseries\textcolor{inkdark}{\vphantom{É}Full-Stack Local}}\\[2pt]
+      {\scriptsize\textcolor{inkmuted}{Next.js 16, TS\\\& SQLite (WAL)}}
+    \end{tcolorbox}
+  \end{minipage}
+
+  \vfill
+
+  % ── 5. Panneau Académique Formel (Binôme, Encadrant, Classe, Année) ───────
+  \begin{tcolorbox}[
+    enhanced,
+    colback=white,
+    colframe=borderlight,
+    boxrule=0.9pt,
+    arc=10pt,
+    borderline north={3pt}{0pt}{emsigreen},
+    left=18pt, right=18pt, top=14pt, bottom=14pt,
+    drop fuzzy shadow=black!7
+  ]
+    \noindent
+    \begin{minipage}[t]{0.47\linewidth}
+      {\scriptsize\bfseries\textcolor{inkmuted}{RÉALISÉ PAR LE BINÔME}}\\[6pt]
+      {\large\bfseries\textcolor{inkdark}{Hatim Liq}}\\[3pt]
+      {\large\bfseries\textcolor{inkdark}{Yasser Etebbai}}\\[10pt]
+      {\scriptsize\bfseries\textcolor{inkmuted}{CLASSE}}\\[4pt]
+      \begin{tikzpicture}
+        \node[fill=emsigreenlight, draw=emsigreen!35, rounded corners=5pt, inner xsep=9pt, inner ysep=2.5pt, text=emsigreen, font=\bfseries\small] {5IASD3};
+      \end{tikzpicture}
+    \end{minipage}%
+    \hspace{0.02\linewidth}%
+    \textcolor{borderlight}{\rule[-2.15cm]{0.7pt}{2.85cm}}%
+    \hspace{0.03\linewidth}%
+    \begin{minipage}[t]{0.46\linewidth}
+      {\scriptsize\bfseries\textcolor{inkmuted}{ENCADRÉ PAR}}\\[6pt]
+      {\large\bfseries\textcolor{execnavy}{Pr. Hasnaa Chaabi}}\\[2pt]
+      {\footnotesize\textcolor{inkmuted}{Professeur encadrant -- EMSI}}\\[10pt]
+      {\scriptsize\bfseries\textcolor{inkmuted}{MODULE \& ANNÉE UNIVERSITAIRE}}\\[4pt]
+      {\small\bfseries\textcolor{inkdark}{IA Générative Textuelle}}\\[2pt]
+      {\small\bfseries\textcolor{emsigreen}{2025 -- 2026}}
+    \end{minipage}
+  \end{tcolorbox}
+
+  \vspace{0.55cm}
+  \noindent\textcolor{borderlight}{\rule{\linewidth}{0.5pt}}\\[4pt]
+  \noindent{\footnotesize\textcolor{inkmuted}{École Marocaine des Sciences de l'Ingénieur (EMSI) -- École Reconnue par l'État}}\hfill{\footnotesize\bfseries\textcolor{execnavy}{Année Universitaire 2025 -- 2026}}
+
+  \restoregeometry
+\end{titlepage}
+
+% ============================================================================
+% RÉSUMÉ & FICHE SYNTHÉTIQUE DU PROJET
+% ============================================================================
+\pagenumbering{roman}
+
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+
+Dans le cadre du module \textbf{IA Générative Textuelle} (5\textsuperscript{ème} année IASD -- EMSI), nous avons conçu et développé \textbf{NeonBook}, une plateforme web pédagogique d'intelligence artificielle inspirée de \textit{Google NotebookLM}. L'objectif est de permettre à tout étudiant d'importer ses propres supports de cours (PDF, DOCX, Markdown, texte brut ou URL web), d'interroger un tuteur IA strictement ancré dans ses documents grâce à un pipeline \textbf{RAG (\textit{Retrieval-Augmented Generation}) hybride}, d'enrichir ses connaissances via la \textbf{recherche web en temps réel}, et de transformer instantanément ses cours en ressources de révision interactives : \textbf{quiz notés}, \textbf{flashcards 3D}, \textbf{cartes mentales (\textit{mind maps})}, \textbf{présentations exportables en PowerPoint (\texttt{.pptx})}, \textbf{guides d'étude} et \textbf{podcasts audio à deux voix}.
+
+Notre démarche d'ingénierie s'est articulée autour de deux axes complémentaires :
+\begin{enumerate}
+  \item \textbf{Rétro-ingénierie passive et méthodique de NotebookLM} à l'aide de la boîte à outils \textbf{REA} (\textit{Reverse Engineer Anything}, \texttt{rea-agents@6.10.1}) connectée au protocole Chrome DevTools (CDP), permettant de documenter factuellement l'architecture tri-panneaux (\textit{Sources / Chat / Studio}) et la taxonomie complète des artefacts pédagogiques.
+  \item \textbf{Ingénierie Full-Stack et RAG Hybride propulsé par l'API Anthropic Claude} (\texttt{@anthropic-ai/sdk} v1.12) : une application Next.js 16 (TypeScript) adossée à une base SQLite native (\texttt{node:sqlite}, mode WAL), un moteur de recherche hybride combinant \textbf{BM25}, \textbf{cosinus TF-IDF + trigrammes} et reranking \textbf{MMR} (sans aucune clé d'embeddings externe), ainsi que l'outil natif serveur \texttt{web\_search\_20250305} de Claude pour la recherche web et la découverte de ressources académiques.
+\end{enumerate}
+
+\vspace{0.35cm}
+
+% Fiche synthétique exécutive
+\noindent
+\begin{minipage}[t]{0.238\linewidth}
+  \begin{tcolorbox}[enhanced, colback=navylight, colframe=borderlight, boxrule=0.7pt, arc=7pt, left=8pt, right=8pt, top=7pt, bottom=7pt, equal height group=resumekpi]
+    \centering
+    {\Large\bfseries\textcolor{execnavy}{9}}\\[2pt]
+    {\scriptsize\bfseries\textcolor{inkmuted}{ROUTES API REST}}\\
+    {\tiny\textcolor{inkmuted}{Next.js App Router}}
+  \end{tcolorbox}
+\end{minipage}\hfill%
+\begin{minipage}[t]{0.238\linewidth}
+  \begin{tcolorbox}[enhanced, colback=emsigreenlight, colframe=emsigreen!25, boxrule=0.7pt, arc=7pt, left=8pt, right=8pt, top=7pt, bottom=7pt, equal height group=resumekpi]
+    \centering
+    {\Large\bfseries\textcolor{emsigreen}{6}}\\[2pt]
+    {\scriptsize\bfseries\textcolor{inkmuted}{MODULES STUDIO}}\\
+    {\tiny\textcolor{inkmuted}{Quiz, Cards, Map, PPTX...}}
+  \end{tcolorbox}
+\end{minipage}\hfill%
+\begin{minipage}[t]{0.238\linewidth}
+  \begin{tcolorbox}[enhanced, colback=neonbluelight, colframe=neonblue!25, boxrule=0.7pt, arc=7pt, left=8pt, right=8pt, top=7pt, bottom=7pt, equal height group=resumekpi]
+    \centering
+    {\Large\bfseries\textcolor{neonblue}{5}}\\[2pt]
+    {\scriptsize\bfseries\textcolor{inkmuted}{TABLES SQLITE}}\\
+    {\tiny\textcolor{inkmuted}{Stockage 100\% local}}
+  \end{tcolorbox}
+\end{minipage}\hfill%
+\begin{minipage}[t]{0.238\linewidth}
+  \begin{tcolorbox}[enhanced, colback=cardbg, colframe=borderlight, boxrule=0.7pt, arc=7pt, left=8pt, right=8pt, top=7pt, bottom=7pt, equal height group=resumekpi]
+    \centering
+    {\Large\bfseries\textcolor{inkdark}{1 Clé}}\\
+    {\scriptsize\bfseries\textcolor{inkmuted}{CLAUDE API ONLY}}\\
+    {\tiny\textcolor{inkmuted}{Zéro API embeddings}}
+  \end{tcolorbox}
+\end{minipage}
+
+\vspace{0.35cm}
+
+\begin{infobox}[emsigreen]{Mots-clés}
+IA Générative Textuelle \;\textbullet{}\; Retrieval-Augmented Generation (RAG Hybride) \;\textbullet{}\; BM25 \;\textbullet{}\; TF-IDF \& MMR \;\textbullet{}\; API Anthropic Claude \;\textbullet{}\; Recherche Web Native \;\textbullet{}\; Reverse Engineering (REA / CDP) \;\textbullet{}\; Next.js 16 \;\textbullet{}\; SQLite WAL \;\textbullet{}\; EdTech
+\end{infobox}
+
+\clearpage
+\tableofcontents
+\clearpage
+\listoffigures
+\vspace{0.8cm}
+\listoftables
+\clearpage
+
+\pagenumbering{arabic}
+
+% ============================================================================
+% CHAPITRE 1 : CONTEXTE, PROBLÉMATIQUE ET RÉTRO-INGÉNIERIE (REA)
+% ============================================================================
+\chapter{Contexte, Problématique et Analyse via REA}
+
+\section{Problématique pédagogique et limites des LLM généralistes}
+
+Les grands modèles de langage (LLM) généralistes transforment l'apprentissage universitaire, mais leur utilisation brute présente trois limites structurelles pour un étudiant préparant ses examens :
+\begin{itemize}
+  \item \textbf{Risque d'hallucination :} sans ancrage documentaire, un LLM répond à partir de sa mémoire paramétrique et peut inventer des formules, confondre des conventions de cours ou citer des définitions hors programme.
+  \item \textbf{Absence de traçabilité :} l'étudiant ne sait pas de quel chapitre ou de quel polycopié provient une affirmation, ce qui freine la vérification critique et la révision rigoureuse.
+  \item \textbf{Passivité cognitive :} une simple boîte de dialogue textuelle ne suffit pas pour ancrer durablement les connaissances ; l'apprentissage actif nécessite des quiz, de la répétition espacée (\textit{flashcards}), des synthèses visuelles (\textit{mind maps}) et des supports de soutenance (\textit{slides}).
+\end{itemize}
+
+Pour répondre à ces enjeux, notre projet \textbf{NeonBook} adopte le paradigme \textbf{Source-Grounded AI} popularisé par \textit{Google NotebookLM}, tout en l'implémentant intégralement avec l'\textbf{API Claude d'Anthropic} et un moteur RAG local transparent.
+
+\section{Méthodologie de rétro-ingénierie avec REA (\texttt{morluto/rea})}
+
+Avant de concevoir l'architecture de NeonBook, nous avons configuré et utilisé la plateforme open-source \textbf{REA} (\textit{Reverse Engineer Anything}, paquet \texttt{rea-agents@6.10.1}) en mode client MCP pour l'environnement Antigravity, après mise à niveau de l'environnement d'exécution vers \textbf{Node.js v22.23.5}.
+
+\begin{infobox}[execnavy]{Démarche éthique et périmètre d'observation}
+L'inspection de \texttt{https://notebook.google/} a été réalisée de manière strictement \textbf{passive} via le protocole Chrome DevTools (\texttt{http://127.0.0.1:9222}) sur les surfaces publiques uniquement, sans contournement d'authentification ni exécution de code intrusif.
+\end{infobox}
+
+Trois opérations forensiques REA ont permis de documenter factuellement l'architecture cible :
+
+\addtableentry{Preuves forensiques collectées par REA sur \texttt{https://notebook.google/}}
+\begin{roundedtable}{Tableau 1.1 -- Preuves forensiques collectées par REA sur \texttt{https://notebook.google/}}
+\renewcommand{\arraystretch}{1.28}
+\rowcolors{2}{rowalt}{white}
+\begin{tabularx}{\linewidth}{@{} l l L @{}}
+  \toprule
+  \textbf{Opération REA} & \textbf{Identifiant d'évidence} & \textbf{Observations principales} \\
+  \midrule
+  \texttt{list\_browser\_targets} & \texttt{ev\_3d968e43...6800} & Origine canonique \texttt{https://notebook.google}, titre \textit{« Gemini Notebook \textbar{} AI Research Tool \& Thinking Partner »}. \\
+  \texttt{inspect\_web\_page} & \texttt{ev\_978c4c17...1667} & 566 nœuds DOM et 346 nœuds d'accessibilité analysés ; extraction de la taxonomie complète du panneau Studio (Quiz, Flashcards, Mind Maps, Slide Decks, Reports, Audio/Video Overviews, Data Tables). \\
+  \texttt{analyze\_web\_bundle} & \texttt{ev\_279577ec...db6d} & 6 scripts d'entrée analysés (1\,591 nœuds AST) ; confirmation que la SPA authentifiée réside derrière Google OAuth (hors périmètre). \\
+  \bottomrule
+\end{tabularx}
+\end{roundedtable}
+
+\section{Synthèse comparative : NotebookLM vs. NeonBook}
+
+L'analyse issue de REA et de l'état de l'art a guidé le cahier des charges de notre reconstruction souveraine \textbf{NeonBook}, résumée dans le tableau comparatif ci-dessous :
+
+\addtableentry{Correspondance fonctionnelle entre NotebookLM et notre reconstruction NeonBook}
+\begin{roundedtable}{Tableau 1.2 -- Correspondance fonctionnelle entre NotebookLM et notre reconstruction NeonBook}
+\renewcommand{\arraystretch}{1.26}
+\rowcolors{2}{rowalt}{white}
+\begin{tabularx}{\linewidth}{@{} >{\bfseries\color{execnavy}}l L L @{}}
+  \toprule
+  \textbf{Dimension} & \textbf{NotebookLM (Référence observée)} & \textbf{NeonBook (Notre implémentation)} \\
+  \midrule
+  Interface & Disposition à 3 panneaux (Sources, Chat, Studio) & 3 volets flottants redimensionnables (\texttt{react-resizable-panels}) + palette rapide \texttt{Ctrl+K} \\
+  Modèle LLM & Famille Google Gemini (propriétaire) & API Anthropic Claude (\texttt{claude-sonnet-5-5}, \texttt{haiku-5-5}, \texttt{opus-5-5}) \\
+  Moteur RAG & Indexation cloud opaque & RAG Hybride local transparent (BM25 + TF-IDF/Trigrammes + MMR) avec inspecteur de scores \\
+  Citations & Citations cliquables vers extraits & Pastilles inline cliquables (\texttt{[1]}, \texttt{[3]}) avec aperçu au survol + inspecteur de passages \\
+  Recherche Web & Découverte de sources externes & Outil natif Claude \texttt{web\_search\_20250305} (Chat + Découverte + import en 1 clic) \\
+  Studio & Quiz, Flashcards, Mind Maps, Slides, Audio & 6 modules complets + export réel PowerPoint \texttt{.pptx}, \texttt{.svg}, \texttt{.md} et synthèse vocale Web Speech \\
+  Stockage & Cloud Google & Base SQLite locale native (\texttt{node:sqlite}, mode WAL) garantissant une confidentialité totale \\
+  \bottomrule
+\end{tabularx}
+\end{roundedtable}
+
+% ============================================================================
+% CHAPITRE 2 : ARCHITECTURE SYSTÈME ET STACK TECHNOLOGIQUE
+% ============================================================================
+\chapter{Architecture Système et Choix Technologiques}
+
+\section{Architecture globale Full-Stack}
+
+NeonBook adopte une architecture \textbf{monolithique modulaire Full-Stack} basée sur \textbf{Next.js 16 (App Router)}. Ce choix élimine la complexité d'un déploiement multi-serveurs tout en isolant rigoureusement les traitements sensibles (parsing de fichiers, moteur RAG, persistance SQLite, appels authentifiés à l'API Anthropic) côté serveur dans les \textit{Route Handlers}.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    node distance=0.8cm and 0.85cm,
+    box/.style={
+      rectangle, rounded corners=7pt, draw=#1!55, fill=#1!6,
+      line width=0.9pt, minimum width=3.1cm, minimum height=1.05cm,
+      align=center, font=\footnotesize\bfseries, text=inkdark
+    },
+    arr/.style={-{Stealth[length=2.4mm]}, thick, draw=execnavy!70, rounded corners=5pt}
+  ]
+    % Couche Client
+    \node[box=execnavy, minimum width=12.6cm, minimum height=1.22cm] (client) {
+      Couche Présentation -- Client React 19 / Next.js 16 / Tailwind CSS 4 / Framer Motion\\
+      \normalfont\scriptsize\textcolor{inkmuted}{Dashboard \;\textbullet{}\; Volet Sources \;\textbullet{}\; Chat Citation Inline \;\textbullet{}\; Studio (6 Viewers) \;\textbullet{}\; Export .PPTX / .SVG / .MD}
+    };
+
+    % Couche API
+    \node[box=neonblue, below=0.82cm of client, minimum width=12.6cm, minimum height=1.12cm] (api) {
+      Couche API REST -- Next.js App Router Route Handlers (\texttt{/api/notebooks/*})\\
+      \normalfont\scriptsize\textcolor{inkmuted}{Ingestion Multi-Format \;\textbullet{}\; Chat RAG + Web \;\textbullet{}\; Découverte Web \;\textbullet{}\; Génération Studio \;\textbullet{}\; CRUD SQLite}
+    };
+
+    % 3 Blocs Backend
+    \node[box=emsigreen, below left=0.95cm and -3.15cm of api, minimum width=3.8cm, minimum height=1.62cm] (rag) {
+      Moteur RAG Hybride\\
+      \normalfont\scriptsize\color{inkmuted}Chunking récursif\\
+      \normalfont\scriptsize\color{inkmuted}BM25 + TF-IDF/Trigram\\
+      \normalfont\scriptsize\color{inkmuted}Fusion + MMR
+    };
+
+    \node[box=neonamber, below=0.95cm of api, minimum width=3.8cm, minimum height=1.62cm] (db) {
+      Persistance Locale\\
+      \normalfont\scriptsize\color{inkmuted}SQLite natif (\texttt{node:sqlite})\\
+      \normalfont\scriptsize\color{inkmuted}Mode WAL + FK Cascade\\
+      \normalfont\scriptsize\color{inkmuted}\texttt{data/neonbook.sqlite}
+    };
+
+    \node[box=neonviolet, below right=0.95cm and -3.15cm of api, minimum width=3.8cm, minimum height=1.62cm] (claude) {
+      Anthropic Claude API\\
+      \normalfont\scriptsize\color{inkmuted}\texttt{@anthropic-ai/sdk} v1.12\\
+      \normalfont\scriptsize\color{inkmuted}Sonnet / Haiku / Opus 5.5\\
+      \normalfont\scriptsize\color{inkmuted}\texttt{web\_search\_20250305}
+    };
+
+    % Flèches
+    \draw[arr] (client.south) -- node[right, font=\scriptsize\color{inkmuted}]{HTTP / JSON / Multipart} (api.north);
+    \draw[arr] (api.south -| rag.north) -- (rag.north);
+    \draw[arr] (api.south) -- (db.north);
+    \draw[arr] (api.south -| claude.north) -- (claude.north);
+    \draw[arr, dashed] (rag.east) -- (db.west);
+    \draw[arr, dashed] (db.east) -- (claude.west);
+  \end{tikzpicture}
+  \caption{Architecture technique globale de la plateforme NeonBook.}
+\end{figure}
+
+\section{Justification de la stack technologique}
+
+Chaque dépendance technique a été sélectionnée pour maximiser la fiabilité sous Windows, la maintenabilité TypeScript et la qualité de l'expérience utilisateur :
+
+\addtableentry{Stack technique retenue et rôle de chaque brique}
+\begin{roundedtable}{Tableau 2.1 -- Stack technique retenue et rôle de chaque brique}
+\renewcommand{\arraystretch}{1.24}
+\rowcolors{2}{rowalt}{white}
+\begin{tabularx}{\linewidth}{@{} >{\bfseries\color{execnavy}}l l L @{}}
+  \toprule
+  \textbf{Couche} & \textbf{Technologie} & \textbf{Justification technique} \\
+  \midrule
+  Framework & Next.js 16.4 (Turbopack) & Architecture Full-Stack TypeScript unifiée (App Router + API Routes) et compilation ultra-rapide. \\
+  UI \& Animations & Tailwind CSS 4, Framer Motion & Design system clair moderne, animations physiques fluides, modales et flips 3D réactifs. \\
+  Mise en page & \texttt{react-resizable-panels} v4 & Panneaux redimensionnables par glisser-déposer et repliables en un clic. \\
+  Base de données & \texttt{node:sqlite} (Node 22.23) & SQLite intégré nativement au runtime Node.js : aucune compilation C++ (\texttt{node-gyp}) sous Windows. \\
+  Parsing Docs & \texttt{unpdf}, \texttt{mammoth}, \texttt{cheerio} & Extraction fiable de PDF (\textit{serverless}), DOCX Word, Markdown, CSV et pages Web HTML. \\
+  IA Générative & \texttt{@anthropic-ai/sdk} v1.12 & Support des modèles Claude 5.5/4.6 et de l'outil natif serveur \texttt{web\_search\_20250305}. \\
+  Export & \texttt{pptxgenjs}, Web Speech API & Génération de vrais fichiers PowerPoint \texttt{.pptx} côté client et synthèse vocale bi-locuteur. \\
+  \bottomrule
+\end{tabularx}
+\end{roundedtable}
+
+\section{Modèle relationnel de données (SQLite)}
+
+Toutes les données (carnets, documents sources, passages indexés, historique des échanges avec citations et artefacts du Studio) sont persistées localement dans \texttt{data/neonbook.sqlite} avec journalisation WAL (\textit{Write-Ahead Logging}) pour garantir les lectures concurrentes et intégrité référentielle stricte (\texttt{ON DELETE CASCADE}).
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    tbl/.style={
+      rectangle, rounded corners=7pt, draw=execnavy!40, fill=white,
+      line width=0.8pt, align=left, font=\scriptsize,
+      inner sep=6pt, minimum width=3.6cm
+    },
+    rel/.style={-{Stealth[length=2.2mm]}, thick, draw=execnavy!65, rounded corners=4pt}
+  ]
+    \node[tbl] (msg) {
+      \textbf{\textcolor{neonviolet}{messages}}\\[-1pt]
+      \textcolor{borderlight}{\rule{3.2cm}{0.5pt}}\\
+      \texttt{PK id}\\
+      \texttt{FK notebook\_id}\\
+      \texttt{role, content, model}\\
+      \texttt{citations\_json, web\_results\_json}
+    };
+
+    \node[tbl, above=0.55cm of msg] (src) {
+      \textbf{\textcolor{emsigreen}{sources}}\\[-1pt]
+      \textcolor{borderlight}{\rule{3.2cm}{0.5pt}}\\
+      \texttt{PK id}\\
+      \texttt{FK notebook\_id}\\
+      \texttt{title, type, origin\_url}\\
+      \texttt{content, word\_count, selected}
+    };
+
+    \node[tbl, below=0.55cm of msg] (art) {
+      \textbf{\textcolor{neonamber}{artifacts}}\\[-1pt]
+      \textcolor{borderlight}{\rule{3.2cm}{0.5pt}}\\
+      \texttt{PK id}\\
+      \texttt{FK notebook\_id}\\
+      \texttt{type, title, data\_json}\\
+      \texttt{source\_ids\_json, created\_at}
+    };
+
+    \node[tbl, left=1.4cm of msg, minimum width=3.1cm] (nb) {
+      \textbf{\textcolor{execnavy}{notebooks}}\\[-1pt]
+      \textcolor{borderlight}{\rule{2.7cm}{0.5pt}}\\
+      \texttt{PK id}\\
+      \texttt{title, description}\\
+      \texttt{created\_at, updated\_at}
+    };
+
+    \node[tbl, right=1.2cm of src, minimum width=3.4cm] (chk) {
+      \textbf{\textcolor{emsigreen}{chunks}}\\[-1pt]
+      \textcolor{borderlight}{\rule{3.0cm}{0.5pt}}\\
+      \texttt{PK id}\\
+      \texttt{FK source\_id, notebook\_id}\\
+      \texttt{chunk\_index, heading}\\
+      \texttt{content, token\_estimate}
+    };
+
+    \draw[rel] (nb.east) -- ++(0.5,0) |- node[above, pos=0.75, font=\tiny\color{inkmuted}]{1:N} (src.west);
+    \draw[rel] (nb.east) -- node[above, font=\tiny\color{inkmuted}]{1:N} (msg.west);
+    \draw[rel] (nb.east) -- ++(0.5,0) |- node[above, pos=0.75, font=\tiny\color{inkmuted}]{1:N} (art.west);
+    \draw[rel] (src.east) -- node[above, font=\tiny\color{inkmuted}]{1:N} (chk.west);
+  \end{tikzpicture}
+  \caption{Schéma relationnel de la base de données locale SQLite (\texttt{src/lib/db.ts}).}
+\end{figure}
+
+\section{Surface d'API REST}
+
+L'ensemble des échanges client--serveur transite par 9 points de terminaison REST typés situés dans \texttt{src/app/api/} :
+
+\addtableentry{Endpoints REST implémentés dans \texttt{src/app/api/}}
+\begin{roundedtable}{Tableau 2.2 -- Endpoints REST implémentés dans \texttt{src/app/api/}}
+\renewcommand{\arraystretch}{1.22}
+\rowcolors{2}{rowalt}{white}
+\begin{tabularx}{\linewidth}{@{} >{\bfseries\color{execnavy}}l >{\ttfamily\scriptsize}l L @{}}
+  \toprule
+  \textbf{Méthode} & \textbf{\normalfont\textbf{Route}} & \textbf{Responsabilité} \\
+  \midrule
+  GET & /api/status & Vérifie la présence de \texttt{ANTHROPIC\_API\_KEY} côté serveur et le modèle par défaut. \\
+  GET / POST & /api/notebooks & Liste les carnets, crée un nouveau carnet ou génère le carnet de démo CS 301. \\
+  GET / PATCH / DEL & /api/notebooks/[id] & Charge un carnet complet (sources, chat, studio), renomme ou supprime. \\
+  POST & /api/notebooks/[id]/sources & Ingère des fichiers (PDF/DOCX/MD/TXT), notes collées ou URL web + découpage RAG. \\
+  GET / PATCH / DEL & /api/notebooks/[id]/sources/[sid] & Inspecte les passages, active/désactive une source dans le RAG ou la supprime. \\
+  POST / DELETE & /api/notebooks/[id]/chat & Exécute le pipeline RAG Hybride + appel Claude (+ Web Search optionnel) ou vide le chat. \\
+  POST & /api/notebooks/[id]/discover & Recherche via Claude des ressources académiques en ligne recommandées à importer. \\
+  POST & /api/notebooks/[id]/studio & Génère un artefact structuré JSON (Quiz, Flashcards, Mind Map, Slides, Guide, Audio). \\
+  DELETE & /api/notebooks/[id]/artifacts/[aid] & Supprime un artefact enregistré dans le panneau Studio. \\
+  \bottomrule
+\end{tabularx}
+\end{roundedtable}
+
+% ============================================================================
+% CHAPITRE 3 : MOTEUR RAG HYBRIDE ET INTÉGRATION CLAUDE API
+% ============================================================================
+\chapter{Conception du Moteur RAG Hybride et Intégration Claude}
+
+\section{Pipeline RAG Hybride sans dépendance d'API externe}
+
+Un défi récurrent dans les architectures RAG académiques est la multiplication des clés d'API (un fournisseur pour les embeddings, un second pour le LLM, un troisième pour la recherche web). Dans \textbf{NeonBook}, une seule clé \texttt{ANTHROPIC\_API\_KEY} suffit : le moteur d'indexation et de recherche s'exécute intégralement en local dans \texttt{src/lib/rag.ts} en combinant recherche lexicale, similarité vectorielle et diversification.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    node distance=0.55cm and 0.42cm,
+    stepbox/.style={
+      rectangle, rounded corners=7pt, draw=#1!55, fill=#1!7,
+      line width=0.85pt, minimum width=2.45cm, minimum height=1.35cm,
+      align=center, font=\scriptsize\bfseries, text=inkdark
+    },
+    arr/.style={-{Stealth[length=2.2mm]}, thick, draw=execnavy!70}
+  ]
+    \node[stepbox=execnavy] (p1) {1. Ingestion\\\& Parsing\\\normalfont\tiny PDF / DOCX / URL};
+    \node[stepbox=emsigreen, right=of p1] (p2) {2. Chunking\\Récursif\\\normalfont\tiny $\sim$900 car.\\160 overlap};
+    \node[stepbox=neonviolet, right=of p2] (p3) {3. Scoring\\Hybride\\\normalfont\tiny BM25 (55\%)\\+ Vec (45\%)};
+    \node[stepbox=neonamber, right=of p3] (p4) {4. Reranking\\MMR\\\normalfont\tiny $\lambda = 0.78$\\Top-$k=8$};
+    \node[stepbox=neonblue, right=of p4] (p5) {5. Claude API\\+ Citations\\\normalfont\tiny Tags \texttt{[C1..C8]}\\+ Web Search};
+
+    \draw[arr] (p1) -- (p2);
+    \draw[arr] (p2) -- (p3);
+    \draw[arr] (p3) -- (p4);
+    \draw[arr] (p4) -- (p5);
+  \end{tikzpicture}
+  \caption{Chaîne complète du pipeline RAG Hybride de NeonBook (\texttt{src/lib/rag.ts}).}
+\end{figure}
+
+\subsection{Découpage sémantique avec chevauchement (\textit{Heading-Aware Chunking})}
+
+Le découpeur analyse d'abord la hiérarchie des titres Markdown (\texttt{\#}, \texttt{\#\#}, \texttt{\#\#\#}) afin d'associer chaque passage à sa section d'origine (\texttt{heading}). Les paragraphes sont ensuite regroupés en segments cibles de \textbf{900 caractères} avec un \textbf{chevauchement glissant de 160 caractères} respectant les frontières de phrases. Ce chevauchement préserve la continuité sémantique lorsqu'une définition ou une équation chevauche deux passages consécutifs.
+
+\subsection{Formulation mathématique du scoring hybride}
+
+Chaque requête étudiante $q$ et chaque passage $d \in \mathcal{D}$ (parmi les $N$ passages des sources cochées actives) sont évalués selon deux axes complémentaires :
+
+\begin{formulabox}{1. Score lexical BM25 (précision sur les termes exacts, sigles et formules)}
+\[
+\text{BM25}(q, d) = \sum_{t \in q} \text{IDF}(t) \cdot \frac{f(t, d) \cdot (k_1 + 1)}{f(t, d) + k_1 \cdot \left(1 - b + b \cdot \frac{|d|}{\text{avgdl}}\right)}, \quad k_1 = 1.5,\; b = 0.75
+\]
+où $\text{IDF}(t) = \ln\!\left(\frac{N - n(t) + 0.5}{n(t) + 0.5} + 1\right)$ et $f(t,d)$ est la fréquence du terme racinisé (\textit{stemmed}) dans le passage $d$.
+\end{formulabox}
+
+\begin{formulabox}{2. Similarité vectorielle TF-IDF et trigrammes de caractères (robustesse morphologique)}
+\[
+S_{\text{vec}}(q, d) = 0.65 \cdot \cos\!\big(\mathbf{v}_{\text{TF-IDF}}(q),\, \mathbf{v}_{\text{TF-IDF}}(d)\big) \;+\; 0.35 \cdot \cos\!\big(\mathbf{v}_{\text{3-gram}}(q),\, \mathbf{v}_{\text{3-gram}}(d)\big)
+\]
+La composante trigrammes capture les variantes orthographiques, pluriels et termes techniques proches même sans correspondance lexicale stricte.
+\end{formulabox}
+
+\begin{formulabox}{3. Fusion normalisée et diversification MMR (\textit{Maximal Marginal Relevance})}
+Les scores normalisés $\widehat{\text{BM25}}, \widehat{S}_{\text{vec}} \in [0,1]$ sont fusionnés en un score hybride :
+\[
+S_{\text{hyb}}(q, d) = 0.55\,\widehat{\text{BM25}}(q, d) + 0.45\,\widehat{S}_{\text{vec}}(q, d) + \frac{0.02}{\text{index}(d)+1}
+\]
+Pour éviter de saturer la fenêtre de contexte avec des passages redondants d'une même page, le reranking \textbf{MMR} sélectionne itérativement les $k = 8$ meilleurs passages maximisant le compromis pertinence / nouveauté :
+\[
+d^* = \arg\max_{d \in R \setminus S} \Big[ \lambda \cdot S_{\text{hyb}}(q, d) - (1 - \lambda) \cdot \max_{d_j \in S} \cos(d, d_j) \Big], \quad \lambda = 0.78
+\]
+\end{formulabox}
+
+\section{Ancrage strict, citations inline et recherche web Claude}
+
+Les 8 passages retenus sont injectés dans le prompt système de Claude avec des identifiants explicites \texttt{[C1]} à \texttt{[C8]}. Le prompt impose deux modes opératoires distincts :
+\begin{itemize}
+  \item \textbf{Mode Sources uniquement (Web OFF) :} Claude répond exclusivement à partir des extraits \texttt{[C1]..[C8]} et indique clairement toute information absente des cours.
+  \item \textbf{Mode Sources + Recherche Web (Web ON) :} l'appel active l'outil serveur natif d'Anthropic \texttt{\{ type: "web\_search\_20250305", name: "web\_search", max\_uses: 5 \}}. Claude croise les notes de l'étudiant avec des références académiques en ligne (MIT, Stanford, arXiv, documentation officielle) et renvoie des cartes web importables en un clic dans le RAG.
+\end{itemize}
+
+\begin{infobox}[emsigreen]{Conformité API Anthropic 2026 (\texttt{@anthropic-ai/sdk} v1.12)}
+Conformément à la spécification récente de l'API Messages d'Anthropic, les anciens paramètres d'échantillonnage dépréciés (\texttt{temperature}, \texttt{top\_p}, \texttt{top\_k}) ne sont pas transmis, garantissant une compatibilité native avec la gamme \texttt{claude-sonnet-5-5}, \texttt{claude-haiku-5-5} et \texttt{claude-opus-5-5}.
+\end{infobox}
+
+\section{Génération structurée des artefacts du Studio}
+
+Pour le panneau Studio, un algorithme de \textit{context packing} (\texttt{buildStudioContext}) entrelace équitablement (\textit{round-robin}) les passages de toutes les sources cochées (ou focalise via RAG hybride si l'étudiant saisit une consigne spécifique) jusqu'à 36\,000 caractères. Claude génère ensuite une structure JSON validée par un parseur résilient et stockée dans SQLite.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    node distance=0.55cm and 0.7cm,
+    nbox/.style={rectangle, rounded corners=7pt, draw=#1!55, fill=#1!7, line width=0.8pt, align=center, font=\scriptsize\bfseries, text=inkdark, inner sep=6pt},
+    arr/.style={-{Stealth[length=2mm]}, thick, draw=execnavy!70}
+  ]
+    \node[nbox=emsigreen, minimum width=2.9cm] (src) {Sources Actives\\(Round-Robin / RAG)};
+    \node[nbox=execnavy, right=0.8cm of src, minimum width=3.1cm] (llm) {Claude API\\Prompt JSON Strict};
+    \node[nbox=neonviolet, right=0.8cm of llm, minimum width=2.6cm] (db) {SQLite\\\texttt{artifacts}};
+
+    \node[nbox=execnavy, below=0.95cm of src, minimum width=2.6cm] (o1) {Quiz Noté};
+    \node[nbox=neonviolet, below=0.95cm of llm, minimum width=2.6cm] (o2) {Flashcards 3D};
+    \node[nbox=emsigreen, below=0.95cm of db, minimum width=2.6cm] (o3) {Mind Map SVG};
+    \node[nbox=neonamber, below=0.35cm of o1, minimum width=2.6cm] (o4) {Slides + .PPTX};
+    \node[nbox=neonblue, below=0.35cm of o2, minimum width=2.6cm] (o5) {Study Guide .MD};
+    \node[nbox=neonviolet, below=0.35cm of o3, minimum width=2.6cm] (o6) {Audio 2 Voix};
+
+    \begin{scope}[on background layer]
+      \node[draw=borderlight, fill=cardbg, rounded corners=10pt, inner sep=8pt, fit=(o1)(o2)(o3)(o4)(o5)(o6)] (studio) {};
+    \end{scope}
+
+    \draw[arr] (src) -- (llm);
+    \draw[arr] (llm) -- (db);
+    \draw[arr] (db.south) -- (db.south |- studio.north);
+  \end{tikzpicture}
+  \caption{Chaîne de synthèse du Studio Pédagogique vers les 6 formats interactifs.}
+\end{figure}
+
+% ============================================================================
+% CHAPITRE 4 : RÉALISATION ET PRÉSENTATION DES INTERFACES
+% ============================================================================
+\chapter{Réalisation et Présentation de l'Application}
+
+L'interface de \textbf{NeonBook} adopte une esthétique \textbf{Daylight Academic Studio} (fond porcelaine clair \texttt{\#F3F6FA}, feuilles blanches flottantes arrondies, accent bleu cobalt \texttt{\#2563EB}, typographie \textit{Outfit} + \textit{DM Sans} + \textit{JetBrains Mono}) enrichie par des transitions physiques \texttt{framer-motion} et une palette d'actions rapides accessible via \texttt{Ctrl+K}.
+
+\section{Tableau de bord et gestion des carnets}
+
+La page d'accueil regroupe l'ensemble des carnets de l'étudiant avec recherche instantanée, carte de création directe, accès aux paramètres Claude et chargement en un clic d'un carnet de démonstration complet (\textit{CS 301 -- Deep Learning \& RAG Foundations}).
+
+\screenshotcard{01-dashboard.png}{Tableau de bord NeonBook : bibliothèque des carnets, recherche globale et accès rapide aux paramètres Claude.}{0.94}
+
+\clearpage
+\section{Espace de travail tri-panneaux redimensionnable}
+
+L'espace de travail reprend l'ergonomie à trois feuilles flottantes : \textbf{Sources} à gauche, \textbf{Chat sourcé} au centre et \textbf{Studio} à droite. Les séparateurs centraux permettent un redimensionnement libre par glisser-déposer et chaque volet latéral peut être replié en un clic pour maximiser le confort de lecture.
+
+\screenshotcard{02-workspace.png}{Espace de travail 3 volets : gestion des sources, réponses sourcées avec citations inline cliquables et panneau Studio filtrable.}{0.92}
+
+\clearpage
+\section{Chat sourcé, citations inline et inspecteur RAG}
+
+Chaque affirmation issue des cours comporte une pastille cliquable numérotée (\texttt{1}, \texttt{3}, \texttt{6}...) affichant un aperçu contextuel au survol. En bas de réponse, le tiroir \textbf{RAG trace} expose en toute transparence les scores \textbf{BM25}, \textbf{Vectoriel} et \textbf{Hybride} de chaque passage récupéré. L'étudiant peut également convertir une synthèse de Claude en nouvelle source du carnet.
+
+\screenshotcard{03-chat-rag-trace.png}{Vue détaillée du chat : synthèse multi-documents, pastilles de citations inline cliquables, puces de sources et tiroir RAG trace.}{0.92}
+
+\clearpage
+\section{Ingestion multi-format et inspecteur de passages}
+
+L'étudiant importe ses documents via glisser-déposer (PDF, DOCX, Markdown, TXT, CSV, HTML), collage de notes ou importation directe d'URL web. Cliquer sur une source ou sur une citation ouvre l'inspecteur de passages détaillant le découpage RAG par section et l'estimation en tokens de chaque chunk.
+
+\screenshotcard{10-add-source.png}{Modale d'ajout de sources : onglets animés pour l'upload multi-fichiers, le collage de notes ou l'import d'URL web.}{0.74}
+
+\screenshotcard{04-source-inspector.png}{Inspecteur de passages RAG : visualisation du découpage par section (\texttt{heading}) et de l'estimation en tokens par chunk.}{0.74}
+
+\clearpage
+\section{Le Studio Pédagogique : 6 générateurs interactifs}
+
+Le tableau ci-dessous synthétise les six modules pédagogiques générés par Claude à partir des sources actives du carnet :
+
+\addtableentry{Récapitulatif des 6 générateurs interactifs du Studio NeonBook}
+\begin{roundedtable}{Tableau 4.1 -- Récapitulatif des 6 générateurs interactifs du Studio NeonBook}
+\renewcommand{\arraystretch}{1.24}
+\rowcolors{2}{rowalt}{white}
+\begin{tabularx}{\linewidth}{@{} >{\bfseries\color{execnavy}}l L l @{}}
+  \toprule
+  \textbf{Module Studio} & \textbf{Fonctionnalités pédagogiques clés} & \textbf{Export / Interactions} \\
+  \midrule
+  Quiz interactif & QCM + Vrai/Faux, difficulté réglable, correction instantanée sourcée, score circulaire animé. & Raccourcis clavier \texttt{1--4}, révision ciblée \\
+  Flashcards 3D & Cartes recto-verso à retournement physique 3D, indices, mélange et suivi de maîtrise. & \texttt{Espace}, \texttt{$\leftarrow$/$\rightarrow$}, auto-évaluation \\
+  Mind Map & Graphe conceptuel SVG pan/zoom, branches pliables, fiche détail + bouton \textit{Ask tutor}. & Export vectoriel \texttt{.svg} \\
+  Présentation & Diaporama 16:9 multi-mises en page, notes présentateur, mode plein écran. & Export PowerPoint réel \texttt{.pptx} \\
+  Study Guide & Synthèse Markdown structurée, glossaire de termes clés et checklist d'examen cochable. & Copie + export \texttt{.md} \\
+  Audio Deep Dive & Script de podcast naturel entre deux animateurs (\textit{Alex} \& \textit{Sam}) avec égaliseur animé. & Lecture vocale navigateur (Web Speech) \\
+  \bottomrule
+\end{tabularx}
+\end{roundedtable}
+
+\clearpage
+\subsection{Quiz interactif avec correction sourcée}
+
+Le module \textbf{Quiz} évalue la compréhension active via des questions QCM et Vrai/Faux générées directement à partir des passages indexés. Chaque réponse déclenche immédiatement un retour visuel, une explication pédagogique détaillée et le renvoi explicite vers le document source correspondant, avec pilotage intégral au clavier (\texttt{1--4} et \texttt{Entrée}).
+
+\screenshotcard{05-studio-quiz.png}{Module Quiz : progression segmentée, validation immédiate, explication pédagogique et renvoi vers le cours source.}{0.84}
+
+\clearpage
+\subsection{Flashcards 3D à répétition active}
+
+Inspiré des méthodes de mémorisation active (\textit{Active Recall}), le module \textbf{Flashcards 3D} propose des cartes recto-verso animées en perspective 3D, dotées d'indices optionnels, d'un mode mélange (\textit{Shuffle}) et d'un suivi de progression à trois niveaux (\textit{Review again}, \textit{Good}, \textit{Mastered}).
+
+\screenshotcard{06-studio-flashcards.png}{Module Flashcards 3D : carte interactive avec indice, suivi du taux de maîtrise et évaluation de mémorisation.}{0.84}
+
+\clearpage
+\subsection{Carte mentale interactive (Mind Map)}
+
+Le module \textbf{Mind Map} génère un graphe hiérarchique vectoriel (SVG) reliant le thème central aux notions clés du cours. L'étudiant peut déplacer la toile (\textit{pan}), ajuster le zoom, replier ou déplier chaque branche, exporter la carte en \texttt{.svg} et cliquer sur \textbf{Ask tutor} pour approfondir instantanément un nœud dans le chat sourcé.
+
+\screenshotcard{07-studio-mindmap.png}{Module Mind Map : toile blanche interactive avec zoom, branches repliables, export SVG et passerelle directe vers le tuteur IA.}{0.84}
+
+\clearpage
+\subsection{Générateur de présentations et export PowerPoint (\texttt{.pptx})}
+
+Le générateur \textbf{Slide Deck} produit des diaporamas structurés au format 16:9 combinant plusieurs mises en page (titre, points clés, comparaison, synthèse) avec pellicule de navigation, notes présentateur, mode plein écran et téléchargement natif au format \textbf{PowerPoint (\texttt{.pptx})} grâce à \texttt{pptxgenjs}.
+
+\screenshotcard{08-studio-presentation.png}{Module Slide Deck : prévisualisation 16:9, pellicule de diapositives, mode présentateur et téléchargement natif \texttt{.pptx}.}{0.84}
+
+\clearpage
+\subsection{Audio Deep Dive bi-locuteur}
+
+À l'instar des \textit{Audio Overviews} de NotebookLM, le module \textbf{Audio Deep Dive} rédige un dialogue pédagogique naturel entre deux animateurs (\textit{Alex} et \textit{Sam}) qui décomposent les notions complexes du cours. Le lecteur intégré synthétise les deux voix directement dans le navigateur via la \textit{Web Speech API} avec contrôle de la vitesse (\texttt{0.8x} à \texttt{1.6x}) et saut direct vers n'importe quelle réplique.
+
+\screenshotcard{09-studio-audio.png}{Module Audio Deep Dive : lecteur de podcast à deux voix synthétisées directement dans le navigateur avec vitesse réglable.}{0.84}
+
+\clearpage
+\section{Configuration flexible de l'API Claude}
+
+L'application charge automatiquement la variable d'environnement \texttt{ANTHROPIC\_API\_KEY} depuis \texttt{.env.local} côté serveur, tout en offrant une modale de configuration dédiée pour surcharger la clé localement, sélectionner à chaud le modèle Claude adapté (\texttt{claude-sonnet-5-5}, \texttt{claude-haiku-5-5}, \texttt{claude-opus-5-5}) ou saisir un identifiant de modèle personnalisé.
+
+\screenshotcard{11-claude-settings.png}{Modale de configuration Claude : détection de la clé serveur, sélection du modèle et support d'un identifiant personnalisé.}{0.84}
+
+% ============================================================================
+% CHAPITRE 5 : VALIDATION, BILAN ET PERSPECTIVES
+% ============================================================================
+\chapter{Validation, Bilan et Perspectives}
+
+\section{Tests et validation technique}
+
+L'ensemble de la plateforme a été validé selon quatre niveaux de contrôle qualité :
+\begin{itemize}
+  \item \textbf{Vérification statique TypeScript :} compilation stricte \texttt{npx tsc --noEmit} validée avec \textbf{0 erreur} sur l'ensemble des composants client, des routes API et du moteur RAG.
+  \item \textbf{Build de production Next.js 16 (Turbopack) :} construction optimisée validée sur les 11 routes (pages statiques, dynamiques et API REST).
+  \item \textbf{Tests fonctionnels de bout en bout :} création et persistance de carnets SQLite, upload de fichiers PDF/Markdown réels, découpage en chunks, recherche RAG hybride, interrogation Claude avec \texttt{web\_search\_20250305}, génération JSON des 6 modules Studio et export PowerPoint \texttt{.pptx}.
+  \item \textbf{Audit visuel multi-écrans :} capture et contrôle de la lisibilité, des contrastes et de l'ergonomie sur 11 écrans haute définition.
+\end{itemize}
+
+\section{Limites identifiées et perspectives d'évolution}
+
+Le tableau suivant recense les pistes d'évolution identifiées pour les prochaines itérations de NeonBook :
+
+\addtableentry{Pistes d'amélioration envisagées pour les futures itérations}
+\begin{roundedtable}{Tableau 5.1 -- Pistes d'amélioration envisagées pour les futures itérations}
+\renewcommand{\arraystretch}{1.24}
+\rowcolors{2}{rowalt}{white}
+\begin{tabularx}{\linewidth}{@{} >{\bfseries\color{execnavy}}l L @{}}
+  \toprule
+  \textbf{Axe} & \textbf{Amélioration envisagée} \\
+  \midrule
+  Embeddings denses & Ajout optionnel d'embeddings neuronaux locaux (ONNX / \texttt{transformers.js}) en complément de BM25 + TF-IDF pour les recherches multilingues croisées (FR $\leftrightarrow$ EN). \\
+  OCR de PDF scannés & Intégration de la vision multimodale de Claude pour extraire automatiquement les schémas, tableaux et PDF scannés sans couche texte. \\
+  Collaboration & Partage de carnets de révision en lecture/écriture au sein d'un groupe de classe (\textit{5IASD3}) avec authentification étudiante. \\
+  Synthèse vocale HD & Connexion optionnelle à une API TTS neuronale haute fidélité pour exporter le podcast \textit{Audio Deep Dive} au format MP3. \\
+  \bottomrule
+\end{tabularx}
+\end{roundedtable}
+
+% ============================================================================
+% CONCLUSION GÉNÉRALE & RÉFÉRENCES
+% ============================================================================
+\chapter*{Conclusion générale}
+\addcontentsline{toc}{chapter}{Conclusion générale}
+
+Ce projet nous a permis de mettre en pratique, de bout en bout, les concepts fondamentaux de l'\textbf{IA Générative Textuelle} : ingénierie de prompts structurés, \textbf{Retrieval-Augmented Generation (RAG) hybride} avec citations vérifiables, utilisation d'outils natifs serveur (\textit{tool use} / recherche web), et conception d'interfaces centrées sur l'apprenant.
+
+En partant d'une rétro-ingénierie passive et documentée de \textit{Google NotebookLM} via \textbf{REA} (\texttt{rea-agents}), nous avons abouti avec \textbf{NeonBook} à une plateforme complète, souveraine, rapide et immédiatement exploitable par les étudiants pour transformer leurs polycopiés, PDF et notes de cours en expériences d'apprentissage actives : chat sourcé avec traçabilité RAG transparente, quiz notés, flashcards 3D, cartes mentales exportables en SVG, diapositives PowerPoint natives (\texttt{.pptx}), guides d'étude et podcasts audio à deux voix.
+
+\vspace{0.5cm}
+
+\begin{infobox}[emsigreen]{Références \& Ressources Techniques}
+\begin{itemize}[leftmargin=14pt, itemsep=3.5pt, topsep=3pt]
+  \item \textbf{Anthropic Messages API \& Web Search Tool} : documentation officielle du SDK TypeScript \texttt{@anthropic-ai/sdk} v1.12 et de l'outil serveur \texttt{web\_search\_20250305}.
+  \item \textbf{Lewis et al. (2020)} : \textit{Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks}, Advances in Neural Information Processing Systems (NeurIPS).
+  \item \textbf{Robertson \& Zaragoza (2009)} : \textit{The Probabilistic Relevance Framework: BM25 and Beyond}, Foundations and Trends in Information Retrieval.
+  \item \textbf{Carbonell \& Goldstein (1998)} : \textit{The Use of MMR, Diversity-Based Reranking for Reordering Documents and Producing Summaries}, ACM SIGIR.
+  \item \textbf{REA -- Reverse Engineer Anything (\texttt{morluto/rea})} : cadre d'analyse forensique passive via Chrome DevTools Protocol (CDP).
+  \item \textbf{Next.js 16, Node.js \texttt{node:sqlite} \& PptxGenJS} : documentation officielle de l'écosystème Full-Stack TypeScript retenu.
+\end{itemize}
+\end{infobox}
+
+\end{document}

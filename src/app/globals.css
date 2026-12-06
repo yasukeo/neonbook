@@ -1,26 +1,194 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: #f3f6fa;
+  --color-foreground: #0f172a;
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-outfit);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  color-scheme: light;
+}
+
+.font-display {
+  font-family: var(--font-outfit), var(--font-dm-sans), system-ui, sans-serif;
+}
+
+/* Crisp NotebookLM-inspired floating paper sheets */
+.sheet-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 4px 14px -4px rgba(15, 23, 42, 0.05);
+}
+
+.sheet-elevated {
+  background: #ffffff;
+  border: 1px solid #dbe3ee;
+  box-shadow:
+    0 4px 12px -2px rgba(15, 23, 42, 0.06),
+    0 18px 40px -12px rgba(15, 23, 42, 0.12);
+}
+
+/* Architectural daylight whiteboard dot grid */
+.dot-grid-light {
+  background-color: #f8fafc;
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Subtle light scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* 3D Flashcard Flip */
+.perspective-1200 {
+  perspective: 1400px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Accessible Daylight Markdown Prose (>= 7:1 contrast) */
+.neon-prose {
+  color: #1e293b;
+  line-height: 1.72;
+}
+.neon-prose h1 {
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #0f172a;
+  margin: 1.15rem 0 0.55rem;
+}
+.neon-prose h2 {
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #0f172a;
+  margin: 1.25rem 0 0.5rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+.neon-prose h3 {
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0.95rem 0 0.35rem;
+}
+.neon-prose p {
+  margin: 0.55rem 0;
+}
+.neon-prose ul,
+.neon-prose ol {
+  margin: 0.55rem 0;
+  padding-left: 1.3rem;
+}
+.neon-prose ul {
+  list-style-type: disc;
+}
+.neon-prose ol {
+  list-style-type: decimal;
+}
+.neon-prose li {
+  margin: 0.3rem 0;
+}
+.neon-prose li::marker {
+  color: #64748b;
+}
+.neon-prose strong {
+  color: #0f172a;
+  font-weight: 600;
+}
+.neon-prose code {
+  font-family: var(--font-jetbrains-mono), monospace;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  padding: 0.1rem 0.38rem;
+  border-radius: 0.35rem;
+  font-size: 0.84em;
+  color: #1d4ed8;
+}
+.neon-prose pre {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 0.9rem 1rem;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  margin: 0.8rem 0;
+}
+.neon-prose pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #0f172a;
+}
+.neon-prose blockquote {
+  border-left: 3px solid #2563eb;
+  background: #eff6ff;
+  padding: 0.65rem 1rem;
+  border-radius: 0 0.65rem 0.65rem 0;
+  margin: 0.8rem 0;
+  color: #1e3a8a;
+}
+.neon-prose a {
+  color: #2563eb;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(37, 99, 235, 0.35);
+}
+.neon-prose a:hover {
+  text-decoration-color: #2563eb;
+}
+.neon-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.85rem 0;
+  font-size: 0.86rem;
+}
+.neon-prose th,
+.neon-prose td {
+  border: 1px solid #e2e8f0;
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+}
+.neon-prose th {
+  background: #f8fafc;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
