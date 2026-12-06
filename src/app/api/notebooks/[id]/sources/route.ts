@@ -11,19 +11,21 @@ import type { SourceType } from "@/lib/types";
 
 type Context = { params: Promise<{ id: string }> };
 
+export const maxDuration = 60;
+
 export async function GET(_request: Request, context: Context) {
   const { id } = await context.params;
-  const notebook = getNotebook(id);
+  const notebook = await getNotebook(id);
   if (!notebook) {
     return NextResponse.json({ error: "Notebook not found." }, { status: 404 });
   }
-  return NextResponse.json({ sources: listSources(id) });
+  return NextResponse.json({ sources: await listSources(id) });
 }
 
 export async function POST(request: Request, context: Context) {
   try {
     const { id } = await context.params;
-    const notebook = getNotebook(id);
+    const notebook = await getNotebook(id);
     if (!notebook) {
       return NextResponse.json({ error: "Notebook not found." }, { status: 404 });
     }
@@ -53,7 +55,7 @@ export async function POST(request: Request, context: Context) {
         try {
           const parsed = await parseUploadedFile(file);
           const chunks = chunkDocument(parsed.content);
-          const source = createSourceWithChunks({
+          const source = await createSourceWithChunks({
             notebookId: id,
             title: parsed.title,
             type: parsed.type,
@@ -93,7 +95,7 @@ export async function POST(request: Request, context: Context) {
     if (body.kind === "url" && body.url) {
       const parsed = await parseWebUrl(body.url.trim());
       const chunks = chunkDocument(parsed.content);
-      const source = createSourceWithChunks({
+      const source = await createSourceWithChunks({
         notebookId: id,
         title: body.title?.trim() || parsed.title,
         type: "url",
@@ -117,7 +119,7 @@ export async function POST(request: Request, context: Context) {
     const title = body.title?.trim() || (type === "note" ? "Saved AI Note" : "Pasted Notes");
     const chunks = chunkDocument(rawText);
 
-    const source = createSourceWithChunks({
+    const source = await createSourceWithChunks({
       notebookId: id,
       title,
       type,

@@ -13,14 +13,16 @@ type Context = { params: Promise<{ id: string }> };
 export async function GET(_request: Request, context: Context) {
   try {
     const { id } = await context.params;
-    const notebook = getNotebook(id);
+    const notebook = await getNotebook(id);
     if (!notebook) {
       return NextResponse.json({ error: "Notebook not found." }, { status: 404 });
     }
 
-    const sources = listSources(id);
-    const messages = listMessages(id);
-    const artifacts = listArtifacts(id);
+    const [sources, messages, artifacts] = await Promise.all([
+      listSources(id),
+      listMessages(id),
+      listArtifacts(id),
+    ]);
 
     return NextResponse.json({ notebook, sources, messages, artifacts });
   } catch (err) {
@@ -40,7 +42,7 @@ export async function PATCH(request: Request, context: Context) {
       description?: string;
       emoji?: string;
     };
-    const updated = updateNotebook(id, body);
+    const updated = await updateNotebook(id, body);
     if (!updated) {
       return NextResponse.json({ error: "Notebook not found." }, { status: 404 });
     }
@@ -57,7 +59,7 @@ export async function PATCH(request: Request, context: Context) {
 export async function DELETE(_request: Request, context: Context) {
   try {
     const { id } = await context.params;
-    const ok = deleteNotebook(id);
+    const ok = await deleteNotebook(id);
     if (!ok) {
       return NextResponse.json({ error: "Notebook not found." }, { status: 404 });
     }

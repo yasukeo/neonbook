@@ -11,6 +11,8 @@ import type { ArtifactType } from "@/lib/types";
 
 type Context = { params: Promise<{ id: string }> };
 
+export const maxDuration = 60;
+
 const VALID_TYPES = new Set<ArtifactType>([
   "quiz",
   "flashcards",
@@ -23,7 +25,7 @@ const VALID_TYPES = new Set<ArtifactType>([
 export async function POST(request: Request, context: Context) {
   try {
     const { id } = await context.params;
-    const notebook = getNotebook(id);
+    const notebook = await getNotebook(id);
     if (!notebook) {
       return NextResponse.json({ error: "Notebook not found." }, { status: 404 });
     }
@@ -43,8 +45,11 @@ export async function POST(request: Request, context: Context) {
       );
     }
 
-    const activeSources = listSources(id).filter((s) => s.selected);
-    const chunks = getSelectedChunksForNotebook(id);
+    const [allSources, chunks] = await Promise.all([
+      listSources(id),
+      getSelectedChunksForNotebook(id),
+    ]);
+    const activeSources = allSources.filter((s) => s.selected);
 
     if (activeSources.length === 0 || chunks.length === 0) {
       return NextResponse.json(
@@ -72,7 +77,7 @@ export async function POST(request: Request, context: Context) {
       itemCount: body.itemCount,
     });
 
-    const artifact = createArtifact({
+    const artifact = await createArtifact({
       notebookId: id,
       type: body.type,
       title: generated.title,

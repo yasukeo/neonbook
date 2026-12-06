@@ -4,10 +4,12 @@ import { discoverWebResources, resolveApiKey, resolveModel } from "@/lib/claude"
 
 type Context = { params: Promise<{ id: string }> };
 
+export const maxDuration = 60;
+
 export async function POST(request: Request, context: Context) {
   try {
     const { id } = await context.params;
-    const notebook = getNotebook(id);
+    const notebook = await getNotebook(id);
     if (!notebook) {
       return NextResponse.json({ error: "Notebook not found." }, { status: 404 });
     }
@@ -27,7 +29,7 @@ export async function POST(request: Request, context: Context) {
 
     const apiKey = resolveApiKey(request.headers.get("x-anthropic-api-key"));
     const model = resolveModel(body.model);
-    const existingTitles = listSources(id).map((s) => s.title);
+    const existingTitles = (await listSources(id)).map((s) => s.title);
 
     const discovery = await discoverWebResources({
       apiKey,

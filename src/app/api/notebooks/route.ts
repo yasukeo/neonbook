@@ -2,9 +2,11 @@ import { NextResponse } from "next/server";
 import { createNotebook, listNotebooks } from "@/lib/db";
 import { seedDemoNotebook } from "@/lib/demo-data";
 
+export const maxDuration = 60;
+
 export async function GET() {
   try {
-    const notebooks = listNotebooks();
+    const notebooks = await listNotebooks();
     return NextResponse.json({ notebooks });
   } catch (err) {
     console.error("GET /api/notebooks error:", err);
@@ -25,11 +27,11 @@ export async function POST(request: Request) {
     };
 
     if (body.demo) {
-      const notebook = seedDemoNotebook();
+      const notebook = await seedDemoNotebook();
       return NextResponse.json({ notebook }, { status: 201 });
     }
 
-    const notebook = createNotebook({
+    const notebook = await createNotebook({
       title: body.title || "Untitled Notebook",
       description: body.description || "",
       emoji: body.emoji || "📘",

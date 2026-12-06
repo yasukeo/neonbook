@@ -12,10 +12,12 @@ import { retrieveHybridChunks } from "@/lib/rag";
 
 type Context = { params: Promise<{ id: string }> };
 
+export const maxDuration = 60;
+
 export async function POST(request: Request, context: Context) {
   try {
     const { id } = await context.params;
-    const notebook = getNotebook(id);
+    const notebook = await getNotebook(id);
     if (!notebook) {
       return NextResponse.json({ error: "Notebook not found." }, { status: 404 });
     }
@@ -37,9 +39,12 @@ export async function POST(request: Request, context: Context) {
     const apiKey = resolveApiKey(request.headers.get("x-anthropic-api-key"));
     const model = resolveModel(body.model);
 
-    const existingMessages = listMessages(id);
-    const activeSources = listSources(id).filter((s) => s.selected);
-    const allChunks = getSelectedChunksForNotebook(id);
+    const [existingMessages, allSources, allChunks] = await Promise.all([
+      listMessages(id),
+      listSources(id),
+      getSelectedChunksForNotebook(id),
+    ]);
+    const activeSources = allSources.filter((s) => s.selected);
 
     // Hybrid BM25 + TF-IDF/Trigram Cosine + MMR RAG Retrieval
     const retrievedChunks = retrieveHybridChunks(question, allChunks, {
@@ -47,7 +52,7 @@ export async function POST(request: Request, context: Context) {
     });
 
     // Persist user message
-    const userMessage = addMessage({
+    const userMessage = await addMessage({
       notebookId: id,
       role: "user",
       content: question,
@@ -68,7 +73,7 @@ export async function POST(request: Request, context: Context) {
       totalSelectedSources: activeSources.length,
     });
 
-    const assistantMessage = addMessage({
+    const assistantMessage = await addMessage({
       notebookId: id,
       role: "assistant",
       content: result.answer,
@@ -93,10 +98,10 @@ export async function POST(request: Request, context: Context) {
 
 export async function DELETE(_request: Request, context: Context) {
   const { id } = await context.params;
-  const notebook = getNotebook(id);
+  const notebook = await getNotebook(id);
   if (!notebook) {
     return NextResponse.json({ error: "Notebook not found." }, { status: 404 });
   }
-  clearMessages(id);
+  await clearMessages(id);
   return NextResponse.json({ ok: true });
 }

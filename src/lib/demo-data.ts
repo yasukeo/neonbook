@@ -91,8 +91,8 @@ Standard self-attention scales quadratically O(n^2) in sequence length n. To gro
   },
 ];
 
-export function seedDemoNotebook(): Notebook {
-  const nb = createNotebook({
+export async function seedDemoNotebook(): Promise<Notebook> {
+  const nb = await createNotebook({
     title: "CS 301 — Deep Learning & RAG Foundations",
     description:
       "Interactive demo notebook with 3 study lectures + sample Quiz, Flashcards, Mind Map, Slide Deck, and Audio Overview.",
@@ -103,7 +103,7 @@ export function seedDemoNotebook(): Notebook {
 
   for (const src of DEMO_SOURCES) {
     const chunks = chunkDocument(src.content);
-    const created = createSourceWithChunks({
+    const created = await createSourceWithChunks({
       notebookId: nb.id,
       title: src.title,
       type: src.type,
@@ -115,7 +115,7 @@ export function seedDemoNotebook(): Notebook {
   }
 
   // Welcome sample assistant message
-  addMessage({
+  await addMessage({
     notebookId: nb.id,
     role: "assistant",
     content:
@@ -228,7 +228,7 @@ export function seedDemoNotebook(): Notebook {
     },
   };
 
-  createArtifact({
+  await createArtifact({
     notebookId: nb.id,
     type: "mindmap",
     title: sampleMindMap.title,
@@ -328,7 +328,7 @@ export function seedDemoNotebook(): Notebook {
     ],
   };
 
-  createArtifact({
+  await createArtifact({
     notebookId: nb.id,
     type: "quiz",
     title: sampleQuiz.title,
@@ -392,7 +392,7 @@ export function seedDemoNotebook(): Notebook {
     ],
   };
 
-  createArtifact({
+  await createArtifact({
     notebookId: nb.id,
     type: "flashcards",
     title: sampleFlashcards.title,
@@ -480,7 +480,7 @@ export function seedDemoNotebook(): Notebook {
     ],
   };
 
-  createArtifact({
+  await createArtifact({
     notebookId: nb.id,
     type: "presentation",
     title: sampleDeck.title,
@@ -520,7 +520,7 @@ export function seedDemoNotebook(): Notebook {
     ],
   };
 
-  createArtifact({
+  await createArtifact({
     notebookId: nb.id,
     type: "audio_script",
     title: sampleAudio.title,
