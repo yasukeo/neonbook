@@ -649,6 +649,8 @@ export function StudioPanel({
               {openArtifact.type === "audio_script" && (
                 <AudioOverviewViewer
                   data={openArtifact.data as AudioScriptData}
+                  settings={settings}
+                  onOpenSettings={onOpenSettings}
                 />
               )}
             </div>

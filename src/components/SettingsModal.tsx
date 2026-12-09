@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Check, Eye, EyeOff, KeyRound, ShieldCheck, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Check, Eye, EyeOff, Headphones, KeyRound, ShieldCheck, X } from "lucide-react";
 import { CLAUDE_MODELS } from "@/lib/types";
 import type { ClientSettings } from "@/lib/client-settings";
 import { ModalShell } from "./ui/MotionPrimitives";
@@ -14,13 +14,24 @@ interface SettingsModalProps {
 
 export function SettingsModal({ open, onClose, settings }: SettingsModalProps) {
   const [draftKey, setDraftKey] = useState(settings.apiKey);
+  const [draftElevenKey, setDraftElevenKey] = useState(settings.elevenLabsKey);
   const [draftModel, setDraftModel] = useState(settings.model);
   const [customModel, setCustomModel] = useState("");
   const [showKey, setShowKey] = useState(false);
+  const [showElevenKey, setShowElevenKey] = useState(false);
   const [savedToast, setSavedToast] = useState(false);
+
+  useEffect(() => {
+    if (open) {
+      setDraftKey(settings.apiKey);
+      setDraftElevenKey(settings.elevenLabsKey);
+      setDraftModel(settings.model);
+    }
+  }, [open, settings.apiKey, settings.elevenLabsKey, settings.model]);
 
   const handleSave = () => {
     settings.setApiKey(draftKey);
+    settings.setElevenLabsKey(draftElevenKey);
     settings.setModel(customModel.trim() || draftModel);
     setSavedToast(true);
     setTimeout(() => {
@@ -166,6 +177,47 @@ export function SettingsModal({ open, onClose, settings }: SettingsModalProps) {
             placeholder="e.g. claude-fable-5-2"
             className="w-full rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-blue-500 font-mono"
           />
+        </div>
+
+        {/* ElevenLabs Studio Voices */}
+        <div className="pt-4 border-t border-slate-200/80 space-y-2.5">
+          <div className="flex items-center justify-between">
+            <label className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800">
+              <Headphones className="h-3.5 w-3.5 text-emerald-600" />
+              ElevenLabs API key (Audio Dive HD)
+            </label>
+            {(settings.hasServerElevenLabsKey || draftElevenKey.trim()) && (
+              <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                Neural Voices Active
+              </span>
+            )}
+          </div>
+          <p className="text-xs text-slate-500 leading-relaxed">
+            {settings.hasServerElevenLabsKey
+              ? "Server ELEVENLABS_API_KEY is configured. Leave blank to use it, or enter an override."
+              : "Paste your ElevenLabs key for warm, studio-quality two-host podcast voices in Audio Deep Dive."}
+          </p>
+          <div className="relative">
+            <input
+              type={showElevenKey ? "text" : "password"}
+              value={draftElevenKey}
+              onChange={(e) => setDraftElevenKey(e.target.value)}
+              placeholder="sk_..."
+              className="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 pr-10 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition font-mono"
+            />
+            <button
+              type="button"
+              onClick={() => setShowElevenKey((v) => !v)}
+              className="cursor-pointer absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 transition"
+              aria-label={showElevenKey ? "Hide ElevenLabs key" : "Show ElevenLabs key"}
+            >
+              {showElevenKey ? (
+                <EyeOff className="h-4 w-4" />
+              ) : (
+                <Eye className="h-4 w-4" />
+              )}
+            </button>
+          </div>
         </div>
       </div>
 
